@@ -1,8 +1,14 @@
 /* Painel VINSETT — somente visual, sem tocar no gráfico da página. */
 #vinsett-kraken-panel {
   position: fixed;
-  top: 12px;
-  right: 12px;
+  /* Posição padrão: sobre o gráfico, no lado esquerdo.
+     O canto superior direito NÃO serve: no Kraken Pro ele é
+     ocupado por Sign in/Sign up, pelo botão Advanced e pelo
+     painel lateral Order form (quarto direito da tela).
+     O gráfico ocupa ~58% da largura, à esquerda/centro. */
+  top: 72px;
+  left: 16px;
+  right: auto;
   z-index: 2147483647;
   width: 300px;
   max-width: calc(100vw - 24px);
@@ -21,7 +27,12 @@
   align-items: center;
   padding: 10px 12px;
   border-bottom: 1px solid #374151;
+  cursor: grab;
+  touch-action: none;
 }
+#vinsett-kraken-panel .vinsett-head:active { cursor: grabbing; }
+#vinsett-kraken-panel.vinsett-dragging { user-select: none; opacity: 0.95; }
+#vinsett-kraken-panel .vinsett-warn { color: #fbbf24; font-size: 12px; }
 #vinsett-kraken-panel .vinsett-close {
   background: transparent;
   color: #f9fafb;

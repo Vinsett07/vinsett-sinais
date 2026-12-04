@@ -14,7 +14,11 @@ para o projeto do Gustavo: **AI para operar BTC, ETH e SOL em simulado**
   probabilidade** e não é garantia de acerto.
 - Mostra um painel em português em sobreposição ao gráfico com: ativo,
   direção (COMPRA/VENDA), score V5, entrada do próximo minuto e o motivo
-  quando não há sinal.
+  quando não há sinal. O painel nasce sobre o gráfico, no lado esquerdo
+  (topo 72 px, esquerda 16 px) — o canto superior direito NÃO serve no
+  Kraken Pro, pois é ocupado por Sign in/Sign up, pelo botão Advanced e
+  pelo painel lateral Order form. Arraste o painel pelo cabeçalho para
+  movê-lo; a posição é salva no navegador e restaurada na próxima vez.
 - Cada sinal aceito vira uma **operação simulada** no paper-trader:
   capital fictício de **US$ 10.000**, 2% por operação, saída na vela M1
   exata, taxa simulada de 0,10%. Nada de dinheiro real.
@@ -67,8 +71,13 @@ Nenhuma outra permissão. Nenhum dado sai do navegador.
 
 1. Abra o gráfico da Kraken Pro (`https://pro.kraken.com`) ou um gráfico
    no TradingView (`https://www.tradingview.com/chart/`).
-2. O painel aparece no canto superior direito. Troque de ativo (BTC/ETH/
-   SOL) nas abas do painel.
+2. O painel aparece sobre o gráfico, no lado esquerdo. Troque de ativo (BTC/ETH/
+   SOL) nas abas do painel. O ativo é detectado pela URL e pelo título da
+   página: URLs confirmadas do Kraken Pro são
+   `https://pro.kraken.com/app/trade/btc-usd`, `/eth-usd` e `/sol-usd`
+   (código minúsculo btc/eth/sol, não XBT na URL). Se a página não indicar
+   o ativo, o painel avisa "Ativo não detectado" e mantém sua última
+   seleção, sem forçar BTC silenciosamente.
 3. Clique no ícone da extensão para abrir o popup: veja o capital
    fictício, use **Pausar/Retomar** e **Analisar agora**.
 4. Para testar sem esperar o mercado, rode os testes automatizados:
@@ -79,7 +88,7 @@ npm test
 
 ## Testes automatizados
 
-19 testes, 19 passando (`npm test`, Node 22+, sem dependências):
+30 testes, 30 passando (`npm test`, Node 22+, sem dependências):
 
 - V5 com velas sintéticas: BUY (score 89), SELL (score 89), série lateral
   sem sinal, score abaixo de 78, dados insuficientes, EMA/RSI/ATR.
@@ -89,6 +98,14 @@ npm test
   (+US$ 1,80 líquido), SELL liquida LOSS quando a vela sobe, sem sinal
   não abre operação, PAUSE bloqueia novas operações, serialize/restore
   preserva o estado, score < 78 vira decisão registrada.
+- Detecção de ativo (`src/asset-detect.mjs`): URLs da Kraken Pro
+  `/app/trade/btc-usd`, `/eth-usd`, `/sol-usd`, código XBT, nomes
+  completos, sem falso positivo em "SOLID"/"METHOD", e fallback sem
+  forçar BTC silenciosamente.
+- Painel (`tests/content.test.mjs`): posição padrão à esquerda sobre o
+  gráfico (não no canto superior direito), arraste pelo cabeçalho com
+  posição persistida, aviso de ativo não detectado, ícones PNG 16/32/48/
+  128 referenciados no manifest e com o tamanho certo.
 
 Os testes usam **velas sintéticas** e não têm valor preditivo.
 
@@ -106,11 +123,15 @@ Os testes usam **velas sintéticas** e não têm valor preditivo.
 ## O que ainda falta validar no gráfico real da Kraken
 
 - **Não validado em navegador ao vivo:** o encaixe do `content_scripts`
-  (`https://pro.kraken.com/*` e `https://www.tradingview.com/chart/*`)
-  e a posição do painel sobre o gráfico real da Kraken Pro. A URL exata
-  do gráfico da Kraken Pro pode variar; se o painel não aparecer, abra o
-  gráfico, recarregue a página e confira em `chrome://extensions` se a
-  extensão está ativa naquela aba.
+  (`https://pro.kraken.com/*` e `https://www.tradingview.com/chart/*`),
+  o arraste do painel e a posição padrão sobre o gráfico. A posição
+  padrão foi ajustada a partir de uma verificação visual da página
+  (sem login): o canto superior direito é ocupado por Sign in/Sign up,
+  Advanced e Order form, então o painel nasce à esquerda, sobre o
+  gráfico. URLs confirmadas nessa verificação:
+  `https://pro.kraken.com/app/trade/btc-usd`, `/eth-usd`, `/sol-usd`.
+  Se o painel não aparecer, abra o gráfico, recarregue a página e
+  confira em `chrome://extensions` se a extensão está ativa naquela aba.
 - **Não validado com dados reais de mercado:** os testes usam velas
   sintéticas. Antes de confiar em qualquer sinal, observe o painel por
   alguns dias em simulação e confira o log de operações/decisões no popup.
@@ -120,10 +141,15 @@ Os testes usam **velas sintéticas** e não têm valor preditivo.
 
 ## Arquivos
 
-- `manifest.json` — Manifest V3, permissões mínimas.
+- `manifest.json` — Manifest V3, permissões mínimas, ícones PNG.
+- `icons/icon16.png`, `icon32.png`, `icon48.png`, `icon128.png` — ícone
+  da extensão ("V" branco com linha de gráfico verde, fundo escuro).
 - `src/background.js` — service worker: alarme de 1 min, busca OHLC,
   análise V5, ingestão/liquidação no simulador, persistência.
-- `src/content.js` / `src/content.css` — painel em sobreposição ao gráfico.
+- `src/content.js` / `src/content.css` — painel em sobreposição ao gráfico
+  (arrastável pelo cabeçalho, posição persistida).
+- `src/asset-detect.mjs` — detecção de ativo por URL/título (par, nome,
+  código), com fallback que não força BTC silenciosamente.
 - `src/v5.mjs` — EMA/RSI/ATR/volume, portas e score do V5.
 - `src/kraken.mjs` — cliente da API pública de OHLC da Kraken.
 - `src/config.mjs` — escopo congelado e parâmetros do V5.
