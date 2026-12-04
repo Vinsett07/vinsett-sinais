@@ -1,0 +1,8 @@
+body { width: 340px; padding: 12px 14px; font-family: system-ui, sans-serif; font-size: 13px; color: #111827; }
+h1 { font-size: 15px; margin: 0 0 4px; }
+h2 { font-size: 13px; margin: 12px 0 4px; }
+.subtitle { color: #6b7280; margin: 0 0 8px; }
+.buttons { display: flex; gap: 6px; margin: 8px 0; }
+button { flex: 1; padding: 7px 0; border: 1px solid #d1d5db; border-radius: 8px; background: #f3f4f6; cursor: pointer; }
+ul { margin: 4px 0; padding-left: 18px; }
+.note { color: #6b7280; font-size: 11px; }
