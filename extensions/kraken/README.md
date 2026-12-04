@@ -4,6 +4,8 @@ Protótipo de extensão do Chrome (Manifest V3, sem dependências externas)
 para o projeto do Gustavo: **AI para operar BTC, ETH e SOL em simulado**
 (`goal_abebdfd9f3ab`).
 
+> **Ícones:** os PNGs `icons/icon16|32|48|128.png` existem no protótipo local, mas o conector do GitHub usado para subir esta branch só envia arquivos de texto — por isso eles ainda não estão aqui e o `manifest.json` desta branch não os referencia (um manifest apontando para ícones ausentes não carrega no Chrome). Para publicar a extensão a partir da branch, adicione os PNGs por git normal e restaure a chave `"icons"` no manifest.
+
 ## O que ela faz
 
 - A cada 1 minuto, o service worker busca o **OHLC público** da Kraken
