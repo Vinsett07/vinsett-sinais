@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>VINSETT Sinais — Kraken (Simulado)</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <h1>VINSETT Sinais — Simulado</h1>
+  <p class="subtitle">Kraken · BTC, ETH e SOL · V5 · US$ 10.000 fictícios</p>
+  <p id="status">Carregando…</p>
+  <p>Capital fictício: <strong id="capital">—</strong></p>
+  <p id="paused"></p>
+  <div class="buttons">
+    <button id="pause" type="button">Pausar</button>
+    <button id="resume" type="button">Retomar</button>
+    <button id="scan" type="button">Analisar agora</button>
+  </div>
+  <h2>Últimas operações simuladas</h2>
+  <ul id="trades"></ul>
+  <h2>Últimas decisões (não operou)</h2>
+  <ul id="decisions"></ul>
+  <p class="note">Somente simulação. Score não é probabilidade. A extensão não executa ordens e não lê a sua conta na Kraken.</p>
+  <script src="popup.js"></script>
+</body>
+</html>

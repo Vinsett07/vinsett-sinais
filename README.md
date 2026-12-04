@@ -82,3 +82,11 @@ Não use a configuração local para provisionar ou publicar recursos reais.
 Score técnico não é probabilidade de acerto. A taxa é WIN ÷ (WIN + LOSS), apenas para publicações confirmadas com apuração válida. Testes, empates, pendências, inconclusivos, cancelamentos e publicações incertas ficam fora do denominador.
 
 Não são calculados lucro, saldo, ROI ou previsão de resultado futuro. Não há execução de ordens, conexão com contas de corretoras, OTC ou martingale.
+
+## Extensão do Chrome — Kraken (simulado)
+
+Protótipo de extensão do Chrome (Manifest V3) em `extensions/kraken/`, em revisão nesta branch — não faça merge sem a aprovação do Gustavo.
+
+Ela mostra sinais de referência do V5 para BTC, ETH e SOL em USD, em sobreposição ao gráfico da Kraken Pro, e registra cada sinal aceito como operação simulada (US$ 10.000 fictícios, 2% por operação, saída na vela M1, taxa simulada de 0,10%).
+
+**Somente simulação:** a extensão não executa ordens, não clica em comprar/vender, não lê a conta na Kraken e não usa chave de API, login ou credencial — só a API pública de OHLC da Kraken. Veja `extensions/kraken/README.md` para instalar (extensão não empacotada) e testar (`npm test`).

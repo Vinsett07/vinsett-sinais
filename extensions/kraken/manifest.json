@@ -1,0 +1,39 @@
+{
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "VINSETT Sinais — Kraken (Simulado)"
+  },
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "css": [
+        "src/content.css"
+      ],
+      "js": [
+        "src/content.js"
+      ],
+      "matches": [
+        "https://pro.kraken.com/*",
+        "https://www.tradingview.com/chart/*"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "default_locale": "pt_BR",
+  "description": "Somente análise e indicação de sinais V5 para BTC, ETH e SOL em USD, em simulação. Não executa ordens, não lê a conta e não usa credenciais.",
+  "host_permissions": [
+    "https://api.kraken.com/*",
+    "https://pro.kraken.com/*",
+    "https://www.tradingview.com/*"
+  ],
+  "manifest_version": 3,
+  "name": "VINSETT Sinais — Kraken (Simulado)",
+  "permissions": [
+    "storage",
+    "alarms"
+  ],
+  "version": "0.1.0"
+}
